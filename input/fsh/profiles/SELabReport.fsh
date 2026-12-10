@@ -6,9 +6,11 @@
 // European one. The Swedish constraints are added as the requirements from the GLOO 4
 // information model are worked through (see the page Requirements and the GitHub issues).
 //
-// The Mapping blocks give a first, unverified draft of where the classes and attributes of the
-// GLOO 4 information model go. The page Mapping from GLOO shows the same mapping: if you change
-// one, change the other.
+// The Mapping blocks give a draft for discussion of where the classes and attributes of the
+// GLOO 4 information model can go. The questions it raises are tracked as GitHub issues, one for
+// clinical choices and one for FHIR technical questions per part of the report (label mappning).
+// An element is constrained only when the working group agrees. The page Mapping from GLOO
+// shows the same mapping: if you change one, change the other.
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 
 Profile: SELabBundle
@@ -32,6 +34,14 @@ Title: "SE Lab DiagnosticReport"
 Description: "The Swedish laboratory report (Laboratoriesvar in the GLOO 4 information model). Derived from the HL7 Europe Laboratory Report profile DiagnosticReport: Laboratory Report."
 * ^status = #draft
 
+Mapping: GLOO4-SELabBundle
+Id: gloo4
+Title: "GLOO 4 information model"
+Source: SELabBundle
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+* -> "Laboratoriesvar"
+* identifier -> "Laboratoriesvar.id"
+
 Mapping: GLOO4-SELabComposition
 Id: gloo4
 Title: "GLOO 4 information model"
@@ -40,8 +50,10 @@ Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informati
 * -> "Laboratoriesvar"
 * identifier -> "Laboratoriesvar.id"
 * status -> "Laboratoriesvar.typ (preliminärsvar, delsvar, slutsvar), via the EU ConceptMap from DiagnosticReport.status"
+* category -> "Laboratoriedisciplin (concept model)"
 * subject -> "Laboratoriesvar.avser (Patient)"
 * date -> "Laboratoriesvar.svarstidpunkt"
+* extension[informationRecipient] -> "Laboratoriesvar.har svarsmottagande (Organisatorisk enhet)"
 * attester -> "Laboratoriesvar.har ansvarigs (Signering)"
 * attester.time -> "Signering.tidpunkt"
 * attester.party -> "Signering.utförs av (Hälso- och sjukvårdspersonal)"
@@ -55,12 +67,12 @@ Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informati
 * -> "Laboratoriesvar"
 * identifier -> "Laboratoriesvar.id (universally unique), Laboratoriesvar.laboratorie-id (LID)"
 * basedOn -> "Laboratoriesvar.besvarar (Remiss)"
-* status -> "Laboratoriesvar.typ (preliminärsvar, delsvar, slutsvar): to be decided, see the issue on report types"
-* category -> "Laboratoriedisciplin (to be verified)"
+* status -> "Laboratoriesvar.typ (preliminärsvar, delsvar, slutsvar)"
+* category -> "Laboratoriedisciplin (concept model)"
 * subject -> "Laboratoriesvar.avser (Patient)"
 * issued -> "Laboratoriesvar.svarstidpunkt"
 * performer -> "Laboratoriesvar.är ansvarig för innehållet i (Organisatorisk enhet), Laboratoriesvar.har medicinskt ansvarig (Hälso- och sjukvårdspersonal)"
-* resultsInterpreter -> "Laboratoriesvar.har ansvarigs (Signering): to be decided"
+* resultsInterpreter -> "Laboratoriesvar.har medicinskt ansvarig (alternative to performer)"
 * specimen -> "Prov"
 * result -> "Laboratorieanalys"
 * conclusion -> "Laboratoriesvar.text"

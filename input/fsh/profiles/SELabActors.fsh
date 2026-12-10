@@ -4,8 +4,8 @@
 // As in the Swiss laboratory report guide (CH LAB-Report), these profiles are derived from the
 // national base profiles (here hl7se.fhir.base) and impose the corresponding HL7 Europe profiles
 // with the extension imposeProfile, so that an instance has to conform to both.
-// Whether the report profiles should restrict their references to these profiles is an open
-// question: see the GitHub issues.
+// Whether the report profiles should restrict their references to these profiles is tracked in
+// GitHub issue #23.
 // ─────────────────────────────────────────────────────────────────────────────────────────────
 
 Profile: SELabPatient
