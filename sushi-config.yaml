@@ -59,14 +59,8 @@ pages:
     title: Requirements
   mapping.md:
     title: Mapping from GLOO
-  design-choices.md:
-    title: Design choices
   translations.md:
     title: Terminology and translations
-  open-issues.md:
-    title: Open issues
-  changes.md:
-    title: Change log
 
 menu:
   Home: index.html
@@ -77,13 +71,9 @@ menu:
     Information model: information-model.html
     Requirements: requirements.html
     Mapping from GLOO: mapping.html
-  Guidance:
-    Design choices: design-choices.html
-    Terminology and translations: translations.html
+  Terminology: translations.html
   Artifacts: artifacts.html
-  About:
-    Open issues: open-issues.html
-    Change log: changes.html
+  Issues: https://github.com/HL7Sweden/laboratory/issues
 
 groups:
   DocumentProfiles:

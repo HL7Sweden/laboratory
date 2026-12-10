@@ -33,11 +33,12 @@ AI:n mergar aldrig och skapar ingen PR utan att någon har bett om det.
 ## Konventioner i IG:n
 
 - **Språk:** IG:ns texter, profiler och beskrivningar är på engelska. Klasser och attribut i GLOO-informationsmodellen anges med sina svenska namn, t.ex. `Laboratoriesvar.svarstidpunkt`. Översättningarna följer `input/pagecontent/translations.md`.
-- **Härledning:** Profilerna härleds (`Parent:`) från profilerna i HL7 Europe Laboratory Report 2.1.0 (paketet `hl7.fhir.eu.laboratory`). EU-profilerna kopieras inte in. Patient, Practitioner, PractitionerRole och Organization härleds från `hl7se.fhir.base` och EU-profilen läggs på med `imposeProfile`, som i den schweiziska IG:n CH LAB-Report. Se `input/pagecontent/design-choices.md`.
+- **Härledning:** Profilerna härleds (`Parent:`) från profilerna i HL7 Europe Laboratory Report 2.1.0 (paketet `hl7.fhir.eu.laboratory`). EU-profilerna kopieras inte in. Patient, Practitioner, PractitionerRole och Organization härleds från `hl7se.fhir.base` och EU-profilen läggs på med `imposeProfile`, som i den schweiziska IG:n CH LAB-Report.
 - **Profilnamn:** `SELab<Resurs>`, med samma värde för namn och id.
 - **Källa för kraven:** GLOO 4-informationsmodellen i `input/fsh/models/gloo4.fsh`, konverterad från `xmi-input/gloo4.xmi` i `oskthu2/xmi-to-fsh`. Filen redigeras inte för hand: konvertera om och lägg på prefixen `Gloo4` (Logical), `gloo4-` (Id) och `Gloo4Ex` (Instance) enligt huvudet i filen.
 - **Användningsfall och kliniska scenarier:** Användningsfall (`use-cases.md`) beskriver användningskontexten. Kliniska scenarier (`clinical-scenarios.md`) är exempel som ska kunna uttryckas, ett FHIR-exempel per scenario, med id som `A-E01` efter typfallen i GLOO 4.
 - **Mappning:** Varje profil har en `Mapping` med `Id: gloo4`. Sidan `input/pagecontent/mapping.md` visar samma mappning. Ändras den ena, ändras den andra. Kravtabellen i `requirements.md` hänvisar till samma element.
+- **Öppna frågor och beslut** finns i GitHub-issues, inte i IG:n. IG:n har inga sidor för öppna frågor, beslutslogg, designval eller ändringslogg; menyn länkar till issues.
 - **Paket-id:** börjar med `hl7se.` med avsikt, se kommentaren i `sushi-config.yaml`.
 
 ## Bygga lokalt

@@ -1,6 +1,6 @@
 This page describes the **use cases** of the guide: the contexts in which laboratory reports are exchanged and used in Sweden. The use cases say *who* exchanges the report and *why*. *What* the report has to be able to express is described as [clinical scenarios](clinical-scenarios.html).
 
-> **Not decided.** Which use cases version 1 of the guide covers is not decided. The use cases below are candidates, taken from the GLOO 4 information model, from the requirements REQ017–REQ019 and from the work with the European Health Data Space (EHDS). See [Open issues](open-issues.html).
+> **Not decided.** Which use cases version 1 of the guide covers is not decided. The use cases below are candidates, taken from the GLOO 4 information model, from the requirements REQ017–REQ019 and from the work with the European Health Data Space (EHDS). See the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues).
 
 ### The use cases in the GLOO 4 information model
 

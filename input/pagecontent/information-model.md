@@ -10,7 +10,7 @@ The logical models were converted automatically from a Visual Paradigm export (X
 - Converter: `scripts/xmi_to_fsh.py` in the same repository. Its own publication of the model is at [oskthu2.github.io/xmi-to-fsh/gloo4](https://oskthu2.github.io/xmi-to-fsh/gloo4/).
 - In this guide, the names of the logical models start with `Gloo4` and their ids with `gloo4-`, so that they do not collide with FHIR resources (the model has a class `Patient`) or with the profiles.
 
-> **Open questions.** Which version of the GLOO information model the XMI file is, and whether it corresponds to GLOO 4.2, is not confirmed. The application guidance from Inera is at version 5.0 (2024-12-18) and lists the versions 4.0 to 5.0. See [Open issues](open-issues.html).
+> **Not confirmed.** Which version of the GLOO information model the XMI file is, and whether it corresponds to GLOO 4.2, is not confirmed. See the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues).
 
 ### Parts of the model
 
