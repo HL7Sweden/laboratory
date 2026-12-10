@@ -1,6 +1,6 @@
 This page lists the requirements in the GLOO 4 information model (the requirement diagram *Laboratoriemedicin-krav* in the Visual Paradigm model), as they appear in the model. In version 1 of this guide, these requirements are the clinical requirements that the FHIR profiles are checked against.
 
-> **Draft.** The column *Proposed FHIR element* is a first draft, made when the guide was set up. It has not been reviewed by the working group. Tracing each requirement to a profile, an element and an example is a work item of its own (see [Open issues](open-issues.html)).
+> **Draft.** The column *Proposed FHIR element* is a first draft, made when the guide was set up. It has not been reviewed by the working group. Tracing each requirement to a profile, an element and an example is a work item of its own (see the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues)).
 
 ### How the requirements are used
 

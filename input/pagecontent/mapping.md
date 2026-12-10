@@ -1,6 +1,6 @@
 This page shows how the classes and attributes of the [GLOO 4 information model](information-model.html) are represented in the profiles of this guide. The same mapping is shown under *Mappings* on each profile page (mapping id `gloo4`). If you change one, change the other.
 
-> **Draft.** This mapping is a first proposal, made when the guide was set up. It has not been reviewed by the working group, and the entries marked *to be decided* are open. Inera has a mapping from the service contract to FHIR (EHDS-TK); this mapping is to be aligned with Inera's work rather than duplicate it. See [Open issues](open-issues.html).
+> **Draft.** This mapping is a first proposal, made when the guide was set up. It has not been reviewed by the working group, and the entries marked *to be decided* are open. Inera has a mapping from the service contract to FHIR (EHDS-TK); this mapping is to be aligned with Inera's work rather than duplicate it. See the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues).
 
 Classes and attributes are given with their Swedish names, as in the information model. The translations are in [Terminology and translations](translations.html).
 

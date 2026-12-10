@@ -2,7 +2,7 @@ This page lists the **clinical scenarios** that the guide has to be able to expr
 
 For version 1, the clinical scenarios are those of the GLOO 4 information model. The model holds them as object diagrams, grouped by *typfall*. Inera's application guidance (*Tillämpningsanvisning för laboratoriemedicin*) calls the same groups *visningsformat* (display formats).
 
-> **Status.** No clinical scenario has a FHIR example yet. The object diagrams were not converted into instances by the conversion from XMI to FSH, so each example is to be written from the object diagram and the application guidance. See [Open issues](open-issues.html).
+> **Status.** No clinical scenario has a FHIR example yet. The object diagrams were not converted into instances by the conversion from XMI to FSH, so each example is to be written from the object diagram and the application guidance. See the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues).
 
 ### Display formats (typfall)
 

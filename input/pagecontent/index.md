@@ -1,6 +1,6 @@
 ### HL7 Sweden Laboratory Report
 
-> **Work in progress.** This is a first draft of the guide, set up so that the working group has something to work on. The scope of version 1 is not decided yet: see [Open issues](open-issues.html).
+> **Work in progress.** This is a first draft of the guide, set up so that the working group has something to work on. The scope of version 1 is not decided yet: see the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues).
 
 This FHIR implementation guide, published by HL7 Sweden, describes how a laboratory report (laboratoriesvar) is represented in FHIR in Sweden. It is one of the Swedish implementable guides from HL7 Sweden, alongside the guide for [medical alert information (UMI)](https://build.fhir.org/ig/HL7Sweden/hl7.fhir.r4.ig.medicalalertinformation/branches/develop/), and it is organised in the same way.
 
@@ -42,7 +42,7 @@ The Swiss guide [CH LAB-Report](https://fhir.ch/ig/ch-lab-report/) calls its cli
 | [SE Lab PractitionerRole](StructureDefinition-SELabPractitionerRole.html) | SE Base PractitionerRole, imposes PractitionerRole (EU core) | Hälso- och sjukvårdspersonal |
 | [SE Lab Organization](StructureDefinition-SELabOrganization.html) | SE Base Organization, imposes Organization (EU core) | Organisatorisk enhet |
 
-The profiles add no Swedish constraints yet. Why the profiles are derived rather than copied is explained in [Design choices](design-choices.html).
+The profiles add no Swedish constraints yet.
 
 ### The working group
 
