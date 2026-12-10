@@ -28,7 +28,7 @@ Mapping: GLOO4-SELabObservation
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabObservation
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Laboratorieanalys, Laboratorieanalysresultat"
 * identifier -> "Laboratorieanalys.id"
 * status -> "Laboratorieanalys.status"
@@ -54,7 +54,7 @@ Mapping: GLOO4-SELabSpecimen
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabSpecimen
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Prov"
 * identifier -> "Prov.id"
 * type -> "Prov.material"
@@ -72,7 +72,7 @@ Mapping: GLOO4-SELabServiceRequest
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabServiceRequest
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Remiss"
 * identifier -> "Remiss.remiss-id"
 * code -> "Remiss.efterfrågad tjänst"
