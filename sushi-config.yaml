@@ -1,537 +1,110 @@
-# id: hl7.fhir.eu.eu-laboratory
-id: hl7.fhir.se.laboratory
-canonical: http://hl7.se/fhir/laboratory
-name:  Hl7SeLaboratoryIg
+# ╭────────────────────────────────────────────────────────────────────────────────────────────────╮
+# │  SUSHI configuration for the HL7 Sweden Laboratory Report implementation guide.                 │
+# │  See https://fshschool.org/docs/sushi/configuration/ for all supported properties.             │
+# ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
+# Use hl7se.* (not hl7.fhir.r4.ig.*), as in the medical alert information guide (UMI): the latter
+# triggers IG Publisher realm rules that require urn:iso:std:iso:3166#R4 on StructureDefinitions.
+# The package id and canonical are to be confirmed by the working group (see the GitHub issues).
+id: hl7se.fhir.r4.ig.laboratory
+canonical: http://hl7.se/fhir/r4/ig/laboratory
+name: SELaboratoryReportImplementationGuide
 title: HL7 Sweden Laboratory Report
-description: This guide describes how the Laboratory Report can be represented in the Swedish REALM, based on the HL7 Europe laboratory implementation guide.
+description: >-
+  Swedish implementation guide for laboratory reports, derived from HL7 Europe Laboratory Report 2.1.0
+  and the Swedish base profiles. The clinical requirements come from the information model of the
+  Swedish service contract GetLaboratoryOrderOutcome (GLOO) 4.
 status: draft # draft | active | retired | unknown
-version: 0.1.0-ci #
+version: 0.1.0
 fhirVersion: 4.0.1 # https://www.hl7.org/fhir/valueset-FHIR-version.html
 copyrightYear: 2025+
 releaseLabel: ci-build # ci-build | draft | qa-preview | ballot | trial-use | release | update | normative+trial-use
-# license: CC0-1.0 # https://www.hl7.org/fhir/valueset-spdx-license.html
-# https://www.hl7.org/fhir/valueset-jurisdiction.html
-jurisdiction: urn:iso:std:iso:3166#SE
+license: CC0-1.0
+jurisdiction: urn:iso:std:iso:3166#SE "Sweden"
 publisher:
-  name:  HL7 Sweden
-  url: http://hl7.se
-  # email: test@example.org
-copyright: >-
-  Used by permission of HL7 Europe, all rights reserved Creative Commons License
+  name: HL7 Sweden
+  url: http://hl7.se/
+  email: info@hl7.se
 
-# The dependencies property corresponds to IG.dependsOn. The key is the
-# package id and the value is the version (or dev/current). For advanced
-# use cases, the value can be an object with keys for id, uri, and version.
-#
+# The profiles are derived from (Parent:) the HL7 Europe Laboratory Report profiles, version 2.1.0.
+# hl7.fhir.eu.laboratory 2.1.0 itself depends on hl7.fhir.eu.base 2.0.1, hl7.fhir.eu.extensions.r4 1.3.1,
+# hl7.fhir.uv.ips 2.0.1 and hl7.fhir.uv.xver-r5.r4 0.1.0; they are listed here so that SUSHI can resolve
+# the names used in the parents, and so that the versions are pinned to those of EU Lab 2.1.0.
 dependencies:
-  # hl7.fhir.uv.ips: current
-  hl7.fhir.uv.ips: current
-  hl7.fhir.extensions.r5: 4.0.1
-  hl7.fhir.eu.extensions: current
-  hl7.fhir.eu.base.r4: current
+  hl7.fhir.eu.laboratory: 2.1.0
+  hl7.fhir.eu.base: 2.0.1
+  hl7.fhir.eu.extensions.r4: 1.3.1
+  hl7.fhir.uv.ips: 2.0.1
+  hl7.fhir.uv.xver-r5.r4: 0.1.0
+  # Swedish base profiles (patient, practitioner, practitioner role, organization)
+  hl7se.fhir.base: 1.1.0
+  # The template (fhir2.base.template#current) sets the parameter path-image-source, which is only in
+  # version 1.3.1 and later of the tools package.
+  hl7.fhir.uv.tools.r4: 1.3.1
 
+# The guide is written in English, with the Swedish names of the classes and attributes of the
+# GLOO information model (see the page Terminology and translations).
+parameters:
+  i18n-default-lang: en
 
-#   hl7.fhir.us.mcode:
-#     id: mcode
-#     uri: http://hl7.org/fhir/us/mcode/ImplementationGuide/hl7.fhir.us.mcode
-#     version: 1.0.0
-#
-#
-# The pages property corresponds to IG.definition.page. SUSHI can
-# auto-generate the page list, but if the author includes pages in
-# this file, it is assumed that the author will fully manage the
-# pages section and SUSHI will not generate any page entries.
-# The page file name is used as the key. If title is not provided,
-# then the title will be generated from the file name.  If a
-# generation value is not provided, it will be inferred from the
-# file name extension.  Any subproperties that are valid filenames
-# with supported extensions (e.g., .md/.xml) will be treated as
-# sub-pages.
-#
 pages:
   index.md:
     title: Home
-  background.md:
-    title: Background
-    # to be removed --->
-  # semantic-notes.md:
-    # title: Laboratory Result Report
-    # <--- to be removed
-  scenarios.md:
-    title: Laboratory Report scenarios
-  status-mgmt.md:
-    title: Managing Laboratory Report statuses
-  design-choice.md:
+  use-cases.md:
+    title: Use cases
+  clinical-scenarios.md:
+    title: Clinical scenarios
+  information-model.md:
+    title: GLOO information model
+  requirements.md:
+    title: Requirements
+  mapping.md:
+    title: Mapping from GLOO
+  design-choices.md:
     title: Design choices
-  challenges.md:
-    title: Challenges
-  notes.md:
-    title: Implementation notes
-  crm.md:
-    title: Certified reference material
-  downloads.md:
-    title: Downloads
-  logicalModel.md:
-    title: eHN guideline data set
-  contributors.md:
-    title: Authors and contributors
-  obligations.md:
-    title: Obligations
-  knownIusses.md:
-    title: Known Issues
-# ====  Map Pages begin ====    
-  Recipient-map.html:
-    title: Recipient Relationships
-  Result-map.html:
-    title: Result Relationships
-  Author-map.html:
-    title: Author Relationships
-  LabReport-map.html:
-    title: LabReport Relationships
-  Validator-map.html:
-    title: Validator Relationships
-  SpecimenLab-map.html:
-    title: SpecimenLab Relationships
-  LegalAuthenticator-map.html:
-    title: LegalAuthenticator Relationships
-  Payer-map.html:
-    title: Payer Relationships
-  Order-map.html:
-    title: Order Relationships
-  Subject-map.html:
-    title: Subject Relationships
-  # ====  Map Pages end ====
+  translations.md:
+    title: Terminology and translations
+  open-issues.md:
+    title: Open issues
+  changes.md:
+    title: Change log
 
- # overview.md:
- #   title: Profiles overview
-
- #  recommendations.md:
-#    title: Recommendations
-#
-#
-# The parameters property represents IG.definition.parameter. Rather
-# than a list of code/value pairs (as in the ImplementationGuide
-# resource), the code is the YAML key. If a parameter allows repeating
-# values, the value in the YAML should be a sequence/array. For a
-# partial list of allowed parameters see:
-# https://confluence.hl7.org/display/FHIR/Implementation+Guide+Parameters
-#
-parameters: #see https://confluence.hl7.org/display/FHIR/Implementation+Guide+Parameters
-#  produce-jekyll-data: true
-  special-url:
-    - http://hl7.eu/fhir/StructureDefinition/information-recipient
-    - http://hl7.eu/fhir/StructureDefinition/composition-basedOn-order-or-requisition
-    - http://example.org/lab-codes
-
-
-# see https://confluence.hl7.org/display/FHIR/Implementation+Guide+Parameters
-# path-resource:
-#    - input/resources
-#    - fsh-generated/resources
-#  path-pages:
-#    - input/pagecontent
-#    - input/intro-notes
-#  active-tables: false
-  apply-contact: true
-  apply-jurisdiction: true
-  apply-publisher: true
-  apply-version: true
-  show-inherited-invariants: true
-  usage-stats-opt-out: true
-  # excludexml: false
-  # excludejson: false
-  # excludettl: true
-  # excludemap: true
- # suppressed-ids: DocumentReference/discharge-summary
- # tabbed-snapshots: false
-  # generate: #what does this do - todo: remove and see4
-  #   - xml
-  #   - json
- # no-narrative:
- #   - Patient/example-targeted-provenance
- #   - Bundle/docref-example-1
-  # no-validate:
-  #   - '*/*'  # does not seems to work
-  #   - 'StructureDefinition/*'
- # version-comparison:
- #    - 5.0.1
- #    - 4.0.0
-
-#   excludettl: true
-#   validation: [allow-any-extensions, no-broken-links]
-#
-# ╭────────────────────────────────────────────menu.xml────────────────────────────────────────────╮
-# │ The menu property will be used to generate the input/menu.xml file. The menu is represented    │
-# │ as a simple structure where the YAML key is the menu item name and the value is the URL.       │
-# │ The IG publisher currently only supports one level deep on sub-menus. To provide a             │
-# │ custom menu.xml file, do not include this property and include a `menu.xml` file in            │
-# │ input/includes. To use a provided input/includes/menu.xml file, delete the "menu"              │
-# │ property below.                                                                                │
-# ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
 menu:
   Home: index.html
-  Table of Contents: toc.html
-  Background:
-    Background: background.html
-    Challenges: challenges.html
-    Design Choices: design-choice.html
-    Certified reference material: crm.html
-  Functional Specifications:
-    Scenarios: scenarios.html
-    Managing statuses: status-mgmt.html
-    eHN Guideline dataset: logicalModel.html
-    Obligations: obligations.html
-    Implementation notes: notes.html
-  Model Maps:
-    Recipient: Recipient-map.html
-    Result: Result-map.html
-    Author: Author-map.html
-    LabReport: LabReport-map.html
-    Validator: Validator-map.html
-    SpecimenLab: SpecimenLab-map.html
-    LegalAuthenticator: LegalAuthenticator-map.html
-    Payer: Payer-map.html
-    Order: Order-map.html
-    Subject: Subject-map.html
-  #  Profiles overview:  overview.html
-  # Examples: examples.html
+  Use cases and scenarios:
+    Use cases: use-cases.html
+    Clinical scenarios: clinical-scenarios.html
+  GLOO:
+    Information model: information-model.html
+    Requirements: requirements.html
+    Mapping from GLOO: mapping.html
+  Guidance:
+    Design choices: design-choices.html
+    Terminology and translations: translations.html
   Artifacts: artifacts.html
   About:
-    Downloads: downloads.html
-    Authors and contributors: contributors.html
-    Known Issues: knownIusses.html
+    Open issues: open-issues.html
+    Change log: changes.html
 
-
-# ╭───────────────────────────Less Common Implementation Guide Properties──────────────────────────╮
-# │  Uncomment the properties below to configure additional properties on the ImplementationGuide  │
-# │  resource. These properties are less commonly needed than those above.                         │
-# ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-#
-# Those who need more control or want to add additional details to the contact values can use
-# contact directly and follow the format outlined in the ImplementationGuide resource and
-# ContactDetail.
-#
-# contact:
-#   - name:  Bob Smith
-#     telecom:
-#       - system: email # phone | fax | email | pager | url | sms | other
-#         value: bobsmith@example.org
-#         use: work
-#
-#
-# The global property corresponds to the IG.global property, but it
-# uses the type as the YAML key and the profile as its value. Since
-# FHIR does not explicitly disallow more than one profile per type,
-# neither do we; the value can be a single profile URL or an array
-# of profile URLs. If a value is an id or name, SUSHI will replace
-# it with the correct canonical when generating the IG JSON.
-#
-# global:
-#   Patient: http://example.org/fhir/StructureDefinition/my-patient-profile
-#   Encounter: http://example.org/fhir/StructureDefinition/my-encounter-profile
-#
-#
-# The resources property corresponds to IG.definition.resource.
-# SUSHI can auto-generate all of the resource entries based on
-# the FSH definitions and/or information in any user-provided
-# JSON or XML resource files. If the generated entries are not
-# sufficient or complete, however, the author can add entries
-# here. If the reference matches a generated entry, it will
-# replace the generated entry. If it doesn't match any generated
-# entries, it will be added to the generated entries. The format
-# follows IG.definition.resource with the following differences:
-#   * use IG.definition.resource.reference.reference as the YAML key.
-#   * if the key is an id or name, SUSHI will replace it with the
-#     correct URL when generating the IG JSON.
-#   * specify "omit" to omit a FSH-generated resource from the
-#     resource list.
-#   * if the exampleCanonical is an id or name, SUSHI will replace
-#     it with the correct canonical when generating the IG JSON.
-#   * groupingId can be used, but top-level groups syntax may be a
-#     better option (see below).
-# The following are simple examples to demonstrate what this might
-# look like:
-
-resources:
-
-#------------ Concept Maps  -------------
-  ConceptMap/ConceptMap-eu-diagRptStatus2CompStatus:
-    name: DiagnosticReport to Composition status
-    description: Proposed relationship between the statuses used in the DiagnosticReport resource and that used for the Composition.
-
-  ConceptMap/labRpt2FHIR-eu-lab:
-    name: A - Laboratory Report model to this guide
-    description: It shows how the Laboratory Report data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/payer2FHIR-eu-lab:
-    name: A.1.3 - Health insurance and payment information model to this guide
-    description: It shows how the A.1.3 - Health insurance and payment information data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/recipient2FHIR-eu-lab:
-    name: A.1.4 - Information recipient model to this guide
-    description: It shows how the A.1.4 - Information recipient data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/subject2FHIR-eu-lab:
-    name: A.1.1, A.1.2 - Subject of care model to this guide
-    description: It shows how the Subject data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/author2FHIR-eu-lab:
-    name: A.1.5 - Author model to this guide
-    description: It shows how the A.1.5 - Author data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/legalAuth2FHIR-eu-lab:
-    name: A.1.6 - Legal authenticator model to this guide
-    description: It shows how the A.1.6 - Legal authenticator data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/order2FHIR-eu-lab:
-    name: A.2, A.3 - Order model to this guide
-    description: It shows how the Order data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/validator2FHIR-eu-lab:
-    name: A.1.7 - Result validator model to this guide
-    description: It shows how the A.1.7 - Result validator data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/specimen2FHIR-eu-lab:
-    name: A.4 - Specimen information model to this guide
-    description: It shows how the A.4 - Specimen information data set defined by the EU eHN guidelines is mapped into this guide.
-
-  ConceptMap/result2FHIR-eu-lab:
-    name: A.5 - Results data elements model to this guide
-    description: It shows how the A.5 - Results data elements data set defined by the EU eHN guidelines is mapped into this guide.
-
-#------------ Logical Models -------------
-
-  StructureDefinition/Subject:
-    name: A.1.1, A.1.2 - Subject of care
-    description: Patient or Subject of care. Sections A.1.1 and A.1.2 of the eHN guideline.
-
-  StructureDefinition/Order:
-    name: A.2, A.3 - Order
-    description: Order information and reason. Sections A.2 and A.3 of the eHN guideline.
-
-
-#----------- Examples -------------
-  Specimen/Specimen-animal-example:
-    name: "Specimen: animal example"
-    description: Example of Specimen collected from an animal.
-
-  DiagnosticReport/dr-lab-example:
-    name: "DiagnosticReport: example"
-    description: Example of DiagnosticReport conforming this guide.
-
-  Composition/comp-lab-example:
-    name: "Composition: example"
-    description: Example of Composition conforming this guide.
-
-  Patient/pat-lab-example:
-    name: "Patient: example"
-    description: Example of Patient conforming this guide.
-
-  Patient/nl-core-NameInformation-complete:
-    name: "Patient: Dutch complete name"
-    description: Example of Patient including a complete Dutch name.
-
-  PractitionerRole/prrole-lab-example:
-    name: "PractitionerRole: example"
-    description: Example of PractitionerRole conforming this guide.
-
-  Practitioner/pr-lab-example:
-    name: "Practitioner: example"
-    description: Example of Practitioner conforming this guide.
-
-  Observation/obs-gram-stain:
-    name: "Observation: Gram Staining example"
-    description: Example of Gram Staining result Observation conforming this guide.
-
-  Observation/obs-wbc:
-    name: "Observation: Leukocytes Presence example"
-    description: Example of Leukocytes Presence by gram staining  Observation conforming this guide.
-
-  Observation/obs-gs-org1:
-    name: "Observation: Gram-positive cocci example"
-    description: Example of Gram-positive cocci in clusters by gram staining  Observation conforming this guide.
-
-  Observation/obs-gs-org1-quant:
-    name: "Observation: Gram-positive cocci, observed quantity, example"
-    description: Example of Gram-positive cocci in clusters by gram staining, observed quantity, Observation conforming this guide.
-
-
-  Observation/obs-aerobic-culture:
-    name: "Observation: Aerobic Culture example"
-    description: Example of Aerobic Culture Observation conforming this guide.
-
-  Observation/obs-anaerobic-culture:
-    name: "Observation: Anaerobic Culture example"
-    description: Example of Anaerobic Culture Observation conforming this guide.
-
-  Observation/obs-org-id1:
-    name: "Observation: Staphylococcus aureus identified example"
-    description: Example of Staphylococcus aureus identified by Aerobe culture Observation conforming this guide.
-
-  Observation/obs-org-id1-growth:
-    name: "Observation: Staphylococcus aureus Growth example"
-    description: Example of Staphylococcus aureus Growth Observation conforming this guide.
-
-  Observation/obs-org-id1-susc-panel:
-    name: "Observation: Staphylococcus aureus susceptibility panel example"
-    description: Example of Staphylococcus aureus susceptibility panel Observation conforming this guide.
-
-  Observation/obs-org-id1-susc-1:
-    name: "Observation: Staphylococcus aureus Cephalothin susceptibility example"
-    description: Example of Staphylococcus aureus Cephalothin susceptibility Observation conforming this guide.
-
-  Observation/obs-org-id1-susc-2:
-    name: "Observation: Staphylococcus aureus levoFLOXacin susceptibility example"
-    description: Example of Staphylococcus aureus levoFLOXacin susceptibility Observation conforming this guide.
-
-  Observation/obs-org-id1-susc-3:
-    name: "Observation: Staphylococcus aureus Oxacillin susceptibility example"
-    description: Example of Staphylococcus aureus Oxacillin susceptibility Observation conforming this guide.
-
-  Observation/obs-org-id1-susc-4:
-    name: "Observation: Staphylococcus aureus Vancomycin susceptibility example"
-    description: Example of Staphylococcus aureus Vancomycin susceptibility Observation conforming this guide.
-
-  ServiceRequest/srv-request-example:
-    name: "ServiceRequest: example"
-    description: Example of ServiceRequest conforming this guide.
-
-  Patient/Patient-animal-example:
-    name: "Patient: animal example"
-    description: Example of Patient resource used for indicating an animal (cat) conforming this guide.
-
-  # -------------  Obligations
-  StructureDefinition/Patient-obl-eu-lab:
-    name: Patient Obligations
-    description: Specify the functional capabilities that the defined actors may, should or shall applied to the Patient EU Lab profile elements.
-
-  StructureDefinition/HumanName-obl-eu-lab:
-    name: Human Name Obligations
-    description: Specify the functional capabilities that the defined actors may, should or shall applied to the Human Name profile elements.
-
-  StructureDefinition/Specimen-obl-eu-lab:
-    name: Specimen Obligations
-    description: Specify the functional capabilities that the defined actors may, should or shall applied to the Specimen profile elements.
-
-  StructureDefinition/ServiceRequest-obl-eu-lab:
-    name: ServiceRequest Obligations
-    description: Specify the functional capabilities that the defined actors may, should or shall applied to the ServiceRequest profile elements.
-
-  StructureDefinition/Observation-obl-eu-lab:
-    name: Observation Obligations
-    description: Specify the functional capabilities that the defined actors may, should or shall applied to the Observation profile elements.
-
-
-#  Patient/my-example-patient:
-#    name: My Example Patient
-#    description: An example Patient
-#    exampleBoolean: true
-#  Patient/bad-example: omit
-
-
-#
-# Groups can control certain aspects of the IG generation.  The IG
-# documentation recommends that authors use the default groups that
-# are provided by the templating framework, but if authors want to
-# use their own instead, they can use the mechanism below.  This will
-# create IG.definition.grouping entries and associate the individual
-# resource entries with the corresponding groupIds. If a resource
-# is specified by id or name, SUSHI will replace it with the correct
-# URL when generating the IG JSON.
-#
 groups:
-  eHNGuidelines:
-    name:  eHN Laboratory Guidelines (Informative)
-    description: Logical models representing the eHN Laboratory Guidelines. This is informative material.
+  DocumentProfiles:
+    name: "Document profiles"
+    description: "The laboratory report as a FHIR document: the Bundle, the Composition and the DiagnosticReport."
     resources:
-      - StructureDefinition/LabReport
-      - StructureDefinition/Subject
-      - StructureDefinition/Author
-      - StructureDefinition/Validator
-      - StructureDefinition/LegalAuthenticator
-      - StructureDefinition/Recipient
-      - StructureDefinition/Order
-      - StructureDefinition/Result
-      - StructureDefinition/SpecimenLab
-      - StructureDefinition/Payer
-
-  logicalModelsMaps:
-    name:  eHN Logical Model mappings (Informative)
-    description: Concept Maps describing how the data set specified by the eHN Laboratory Guidelines is supposed to be implemented by using this guide. Informative for this version of the guide.
+      - StructureDefinition/SELabBundle
+      - StructureDefinition/SELabComposition
+      - StructureDefinition/SELabDiagnosticReport
+  ResultProfiles:
+    name: "Result, specimen and order profiles"
+    description: "The results (analyses), the specimen and the order (remiss) that the report answers."
     resources:
-      - ConceptMap/labRpt2FHIR-eu-lab
-      - ConceptMap/payer2FHIR-eu-lab
-      - ConceptMap/recipient2FHIR-eu-lab
-      - ConceptMap/subject2FHIR-eu-lab
-      - ConceptMap/author2FHIR-eu-lab
-      - ConceptMap/order2FHIR-eu-lab
-      - ConceptMap/legalAuth2FHIR-eu-lab
-      - ConceptMap/validator2FHIR-eu-lab
-      - ConceptMap/specimen2FHIR-eu-lab
-      - ConceptMap/result2FHIR-eu-lab
-
-  obligations:
-    name:  Actors and Obligations (Informative)
-    description: Actors and Obligations used to describe the Laboratory Report functional requirements for the specified data elements. Informative for this version of the guide.
+      - StructureDefinition/SELabObservation
+      - StructureDefinition/SELabSpecimen
+      - StructureDefinition/SELabServiceRequest
+  ActorProfiles:
+    name: "Patient, practitioner and organization profiles"
+    description: "Derived from the Swedish base profiles, with the corresponding HL7 Europe profiles imposed."
     resources:
-      - ActorDefinition/actor-consumer-eu-lab
-      - ActorDefinition/actor-creator-eu-lab
-      - ActorDefinition/actor-repos-eu-lab
-      - StructureDefinition/Patient-obl-eu-lab
-      - StructureDefinition/HumanName-obl-eu-lab
-      - StructureDefinition/Specimen-obl-eu-lab
-      - StructureDefinition/ServiceRequest-obl-eu-lab
-      - StructureDefinition/Observation-obl-eu-lab
-
-
-#
-# The ImplementationGuide resource defines several other properties
-# not represented above. These properties can be used as-is and
-# should follow the format defined in ImplementationGuide:
-# * date
-# * meta
-# * implicitRules
-# * language
-# * text
-# * contained
-# * extension
-# * modifierExtension
-# * experimental
-# * useContext
-# * copyright
-# * packagingId
-#
-#
-# ╭──────────────────────────────────────────SUSHI flags───────────────────────────────────────────╮
-# │  The flags below configure aspects of how SUSHI processes FSH.                                 │
-# ╰────────────────────────────────────────────────────────────────────────────────────────────────╯
-# The FSHOnly flag indicates if only FSH resources should be exported.
-# If set to true, no IG related content will be generated.
-# The default value for this property is false.
-#
-# FSHOnly: false
-#
-#
-# When set to true, the "short" and "definition" field on the root element of an Extension will
-# be set to the "Title" and "Description" of that Extension. Default is true.
-#
-# applyExtensionMetadataToRoot: true
-#
-#
-# The instanceOptions property is used to configure certain aspects of how SUSHI processes instances.
-# See the individual option definitions below for more detail.
-
-instanceOptions:
-  manualSliceOrdering: true
-#
-# instanceOptions:
-#   Determines for which types of Instances SUSHI will automatically set meta.profile
-#   if InstanceOf references a profile:
-#
-#   setMetaProfile: always # always | never | inline-only | standalone-only
-#
-#
-#   Determines for which types of Instances SUSHI will automatically set id
-#   if InstanceOf references a profile:
-#
-#   setId: always # always | standalone-only
+      - StructureDefinition/SELabPatient
+      - StructureDefinition/SELabPractitioner
+      - StructureDefinition/SELabPractitionerRole
+      - StructureDefinition/SELabOrganization

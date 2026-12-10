@@ -1,87 +1,49 @@
-{% include fsh-link-references.md %}
+### HL7 Sweden Laboratory Report
 
-<div xmlns="http://www.w3.org/1999/xhtml"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-	<blockquote class="stu-note">		
-		<p>Obligations have been added to this version of the guide only as <b>Informative</b> material to collect feedback about their usage.</p>		
-		<p>For more details about obligations please refer to the <a href="obligations.html">Obligations page</a></p>
-	</blockquote>
-</div>
+> **Work in progress.** This is a first draft of the guide, set up so that the working group has something to work on. The scope of version 1 is not decided yet: see [Open issues](open-issues.html).
 
+This FHIR implementation guide, published by HL7 Sweden, describes how a laboratory report (laboratoriesvar) is represented in FHIR in Sweden. It is one of the Swedish implementable guides from HL7 Sweden, alongside the guide for [medical alert information (UMI)](https://build.fhir.org/ig/HL7Sweden/hl7.fhir.r4.ig.medicalalertinformation/branches/develop/), and it is organised in the same way.
 
-### The Laboratory Domain
-Clinical laboratory results play an important role in diagnosis, treatment, and follow-up of patients. 
-The availability of high quality test results, and the capacity of sharing them, is therefore essential being often the basis for clinical decision making.
-For this reason the Laboratory has been selected as one of the priority domains for the European EHR eXchange Format (E-EHRxF).
+### Where the guide comes from
 
-### Scope
+The guide has three sources:
 
-Specify a set of rules to be applied to HL7 FHIR to define how to represent a **Laboratory Report** in the **European** Context, coherently with the European eHN Guidelines (see the [European eHealth - Key documents](https://health.ec.europa.eu/ehealth-digital-health-and-care/key-documents_en) ).
+| Source | What it gives the guide |
+|---|---|
+| [HL7 Europe Laboratory Report](https://hl7.eu/fhir/laboratory/) 2.1.0 | The FHIR profiles that the Swedish profiles are **derived** from. An instance that conforms to this guide also conforms to the European guide, and so to the format that the European Health Data Space (EHDS) builds on. |
+| [Swedish base profiles](https://hl7.se/fhir/ig/base/) (hl7se.fhir.base) 1.1.0 | The profiles for patient, practitioner, practitioner role and organization, with Swedish identifiers (personnummer, samordningsnummer, HSA-id). |
+| The information model of the service contract GetLaboratoryOrderOutcome (GLOO) 4 | The **clinical requirements**: what a Swedish laboratory report has to be able to express, and the clinical scenarios that it has to be able to express. |
 
-This Implementation Guide applies to laboratory reports within the core fields of in-vitro diagnostics, for example clinical biochemistry, haematology, immunohematology, microbiology, immunology, while leaving out some specialised laboratory domains like histopathology or medical genetics. 
-This version focuses only on common rules that apply to all the in-scope situations, without specifying specialized domain-specific profiles, as for example microbiology profiles.
+The European guide derives its structure from the EHDS logical models developed by the Xt-EHR Joint Action (the basis for the European electronic health record exchange format, EEHRxF). In the same way, this guide derives its requirements from the GLOO 4 information model, which is included as [logical models](information-model.html), with a [mapping](mapping.html) to the profiles.
 
-This guide is not limited to test results performed by clinical laboratories on Human specimens (from human subject), but it considers also results on non-human materials or living subjects; or non-human specimens paired with a human subject. Derived guides may restrict the scope as needed (e.g. limiting the scope to well-identified human beings)
+The service contract GLOO is a source of information and requirements. This guide does not describe the service contract, and it does not replace it.
 
-### Purpose
-The goal of this Implementation Guide is to define an European standard for the Laboratory Report to facilitate the harmonization among the national initiatives and prepare the ground for the European EHR eXchange Format (E-EHRxF).
+### Use cases and clinical scenarios
 
-This project is promoted by HL7 Europe, but realized in collaboration with several other European and national organizations and projects.
+The guide separates two things:
 
-The aspiration of this guide is that of being used as basis for European National Guides, the European EHRxF and - consequently - by MyHealth@EU for the EU cross-border services.
+- **Use cases** describe the *context of use*: who exchanges laboratory reports with whom, and why (for example a healthcare professional reading results from another region, or a patient reading their own results). See [Use cases](use-cases.html).
+- **Clinical scenarios** describe *what the report has to be able to express*: concrete laboratory reports, from simple clinical chemistry to cultures with susceptibility testing. Each clinical scenario is to be expressed as a FHIR example. See [Clinical scenarios](clinical-scenarios.html).
 
-### Background
+The Swiss guide [CH LAB-Report](https://fhir.ch/ig/ch-lab-report/) calls its clinical scenarios *use cases*. This guide keeps the two apart, so that the support for a use case can be defined as the support for a set of clinical scenarios.
 
-The project background is described in the [background](background.html) page.
+### Profiles
 
-### Design choices
+| Profile | Derived from | GLOO 4 |
+|---|---|---|
+| [SE Lab Bundle](StructureDefinition-SELabBundle.html) | Bundle: Laboratory Report (EU) | |
+| [SE Lab Composition](StructureDefinition-SELabComposition.html) | Composition: Laboratory Report (EU) | Laboratoriesvar, Analysgrupp |
+| [SE Lab DiagnosticReport](StructureDefinition-SELabDiagnosticReport.html) | DiagnosticReport: Laboratory Report (EU) | Laboratoriesvar |
+| [SE Lab Observation](StructureDefinition-SELabObservation.html) | Observation Results: laboratory (EU) | Laboratorieanalys, Laboratorieanalysresultat, Referens |
+| [SE Lab Specimen](StructureDefinition-SELabSpecimen.html) | Specimen: Laboratory (EU) | Prov, Provbehållare |
+| [SE Lab ServiceRequest](StructureDefinition-SELabServiceRequest.html) | ServiceRequest: Laboratory Order (EU) | Remiss |
+| [SE Lab Patient](StructureDefinition-SELabPatient.html) | SE Base Patient, imposes Patient (EU core) | Patient, Person |
+| [SE Lab Practitioner](StructureDefinition-SELabPractitioner.html) | SE Base Practitioner, imposes Practitioner (EU core) | Hälso- och sjukvårdspersonal |
+| [SE Lab PractitionerRole](StructureDefinition-SELabPractitionerRole.html) | SE Base PractitionerRole, imposes PractitionerRole (EU core) | Hälso- och sjukvårdspersonal |
+| [SE Lab Organization](StructureDefinition-SELabOrganization.html) | SE Base Organization, imposes Organization (EU core) | Organisatorisk enhet |
 
-The solution adopted by this guide - and detailed in the [Design choices](design-choice.html) page - balances the business requirement of Laboratory Report as legally signable document (i.e. as a FHIR document), with the expectation to get Lab Report by searching per DiagnosticReport. All this, taking into account the R5 DiagnosticReport design pattern where the DiagnosticReport <-> Composition relationship is directed from the DiagnosticReport to the Composition resource.
-This is done by supporting both perspectives (see figure below) requiring the document bundle ( [BundleLabReportEu] ) to always include a DiagnosticReport ( [DiagnosticReportLabEu] ) and enabling the pre-adoption of the R5 rules for the inclusion of entries in the Document Bundle.
+The profiles add no Swedish constraints yet. Why the profiles are derived rather than copied is explained in [Design choices](design-choices.html).
 
-<div>
-<img src="lab-structure.png"  alt="Laboratory report design approach" width="50%">
-<p>Figure 1 - Overview of the report design approach</p>
-<p></p>
-</div>
+### The working group
 
-### Navigating the profiles
-
-The following diagrams provide a browseable overview of the profiles specified by this guide (not all the relationships have been reported).
-
-The first highlights the most relevant relationships starting from the DiagnosticReport ( [DiagnosticReportLabEu] ) resource (REST Perspective).
-
-<div>
-<p>{% include links-overview.svg %}</p>
-<p>Figure 2 - Overview of the profiles relationships</p>
-<p></p>
-</div>
-
-The second the profiles included in the document bundle ( [BundleLabReportEu] ) (Document Perspective).
-
-<div>
-<p>{% include document-overview.svg %}</p>
-<p>Figure 3 - Overview of the document structure</p>
-<p></p>
-</div>
-
-
-### Dependencies
-
-{% include dependency-table.xhtml %}
-
-### Cross Version Analysis
-
-{% include cross-version-analysis.xhtml %}
-
-### Global Profiles
-
-{% include globals-table.xhtml %}
-
-### IP statements
-
-{% include ip-statements.xhtml %}
-
-### Authors and Contributors
-
-Please refer to the [Authors and Contributors](contributors.html) page.
+The guide is developed by a working group under the management of [HL7 Sweden](http://hl7.se). The work is tracked as issues in the [GitHub repository](https://github.com/HL7Sweden/laboratory/issues).
