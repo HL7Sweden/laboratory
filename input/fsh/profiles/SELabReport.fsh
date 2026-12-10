@@ -38,7 +38,7 @@ Mapping: GLOO4-SELabBundle
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabBundle
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Laboratoriesvar"
 * identifier -> "Laboratoriesvar.id"
 
@@ -46,7 +46,7 @@ Mapping: GLOO4-SELabComposition
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabComposition
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Laboratoriesvar"
 * identifier -> "Laboratoriesvar.id"
 * status -> "Laboratoriesvar.typ (preliminärsvar, delsvar, slutsvar), via the EU ConceptMap from DiagnosticReport.status"
@@ -63,7 +63,7 @@ Mapping: GLOO4-SELabDiagnosticReport
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabDiagnosticReport
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Laboratoriesvar"
 * identifier -> "Laboratoriesvar.id (universally unique), Laboratoriesvar.laboratorie-id (LID)"
 * basedOn -> "Laboratoriesvar.besvarar (Remiss)"

@@ -44,7 +44,7 @@ Mapping: GLOO4-SELabPatient
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabPatient
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Patient, Person"
 * identifier -> "Patient.id (personnummer, samordningsnummer, nationellt reservnummer)"
 * name -> "Person.namn"
@@ -55,7 +55,7 @@ Mapping: GLOO4-SELabPractitioner
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabPractitioner
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Hälso- och sjukvårdspersonal"
 * identifier -> "Hälso- och sjukvårdspersonal.id (HSA-id)"
 * name -> "Hälso- och sjukvårdspersonal.namn"
@@ -64,7 +64,7 @@ Mapping: GLOO4-SELabPractitionerRole
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabPractitionerRole
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Hälso- och sjukvårdspersonal (in the role at an organizational unit)"
 * practitioner -> "Hälso- och sjukvårdspersonal"
 * organization -> "Hälso- och sjukvårdspersonal.har uppdrag för (Organisatorisk enhet)"
@@ -74,7 +74,7 @@ Mapping: GLOO4-SELabOrganization
 Id: gloo4
 Title: "GLOO 4 information model"
 Source: SELabOrganization
-Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Informationsmodell"
+Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Organisatorisk enhet"
 * identifier -> "Organisatorisk enhet.id (HSA-id)"
 * type -> "Organisatorisk enhet.typ av verksamhet (HSA verksamhetskod)"
