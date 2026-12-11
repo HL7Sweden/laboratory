@@ -45,6 +45,9 @@ dependencies:
 # GLOO information model (see the page Terminology and translations).
 parameters:
   i18n-default-lang: en
+  # SNOMED CT: the Swedish edition, as in hl7se.fhir.base, since the examples use codes from the Swedish
+  # extension (for example 65831000052108 |patientnära analys|).
+  path-expansion-params: ../../input/exp-params.json
 
 pages:
   index.md:
