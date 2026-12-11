@@ -1,14 +1,14 @@
-This guide includes the information model of the Swedish service contract GetLaboratoryOrderOutcome (GLOO) 4 as FHIR logical models. The model is the source of the clinical [requirements](requirements.html) and [clinical scenarios](clinical-scenarios.html) of the guide. The [mapping](mapping.html) shows where its classes and attributes go in the profiles.
+This guide includes the information model of the Swedish service contract GetLaboratoryOrderOutcome (GLOO) 4 as a FHIR logical model. The model is the source of the clinical [requirements](requirements.html) and [clinical scenarios](clinical-scenarios.html) of the guide. The [mapping](mapping.html) shows where its classes and attributes go in the profiles.
 
 This follows the approach of the HL7 Europe Laboratory Report guide, which takes its requirements from the EHDS logical models of the Xt-EHR Joint Action and maps them to its profiles.
 
 ### Source and conversion
 
-The logical models were converted automatically from a Visual Paradigm export (XMI) of the GLOO 4 information model:
+The logical model was converted automatically from a Visual Paradigm export (XMI) of the GLOO 4 information model:
 
 - Source: [oskthu2/xmi-to-fsh](https://github.com/oskthu2/xmi-to-fsh), the file `xmi-input/gloo4.xmi`.
 - Converter: `scripts/xmi_to_fsh.py` in the same repository. Its own publication of the model is at [oskthu2.github.io/xmi-to-fsh/gloo4](https://oskthu2.github.io/xmi-to-fsh/gloo4/).
-- In this guide, the names of the logical models start with `Gloo4` and their ids with `gloo4-`, so that they do not collide with FHIR resources (the model has a class `Patient`) or with the profiles.
+- In this guide, the name of the logical model starts with `Gloo4` and its id with `gloo4-`, so that it does not collide with the profiles.
 
 > **Not confirmed.** Which version of the GLOO information model the XMI file is, and whether it corresponds to GLOO 4.2, is not confirmed. See the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues).
 
@@ -19,11 +19,11 @@ The XMI file holds more than the information model:
 | Part | Content | Status in this guide |
 |---|---|---|
 | Information model (root level) | The classes that GLOO 4 is built on: Laboratoriesvar, Analysgrupp, Laboratorieanalys, Laboratorieanalysresultat, Referens, Prov, Provbehållare, Remiss, Patient, Person, Hälso- och sjukvårdspersonal, Organisatorisk enhet, Signering, Analysutrustning, Kontaktinformation and Provrelaterad aktivitet. | One logical model, [Laboratoriesvar](StructureDefinition-gloo4-Laboratoriesvar-Dokument.html), with the other classes nested in it. The basis of the [mapping](mapping.html). |
-| Concept model (package *Begrepp*) | Concepts in the domain, such as Preliminärsvar, Delsvar, Slutsvar, Resistensbestämning, Mikroorganism and Laboratoriedisciplin. | Included; whether it is to be published is to be decided. |
+| Concept model (package *Begrepp*) | Concepts in the domain, such as Preliminärsvar, Delsvar, Slutsvar, Resistensbestämning, Mikroorganism and Laboratoriedisciplin. | Not included. See the source. |
 | Data types (package *Datatyper*) | BL, CV, CV CWE, II, INT, IVL&lt;PQ&gt;, PQ, ST and TS. | Replaced by FHIR data types in the nested model (see below). |
-| Code systems (package *Kodverk*) | The value sets (urval) of laboratory medicine, NPU, SNOMED CT SE, HSA verksamhetskod, KV kön, KV befattning and the FHIR DiagnosticReport status. | Included as logical models; to be replaced by value sets. |
+| Code systems (package *Kodverk*) | The value sets (urval) of laboratory medicine, NPU, SNOMED CT SE, HSA verksamhetskod, KV kön, KV befattning and the FHIR DiagnosticReport status. | Not included. To be represented as value sets bound in the profiles. |
 | Requirements (package *Krav*) | REQ008–REQ111. | On the page [Requirements](requirements.html). |
-| Examples (package *Tillämpningar* and object diagrams) | The clinical scenarios (typfall A, B and C). | On the page [Clinical scenarios](clinical-scenarios.html). The objects of the diagrams are kept as comments in the FSH source, since a nested class cannot be an instance of its own. |
+| Examples (package *Tillämpningar* and object diagrams) | The clinical scenarios (typfall A, B and C). | On the page [Clinical scenarios](clinical-scenarios.html). The object diagrams are not included. |
 
 ### One nested model
 
@@ -44,4 +44,4 @@ The converter gives one logical model per class, with each association as a refe
 
 ### Logical models
 
-The information model is the logical model [Laboratoriesvar](StructureDefinition-gloo4-Laboratoriesvar-Dokument.html). The logical models of the concept model and the code systems are listed under [Artifacts](artifacts.html).
+The information model is the logical model [Laboratoriesvar](StructureDefinition-gloo4-Laboratoriesvar-Dokument.html). It is the only logical model in the guide.

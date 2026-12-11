@@ -26,7 +26,8 @@
 //   - names, cardinalities and definitions are those of the conversion; attributes named id are
 //     still renamed _id, and an attribute whose type the converter could not resolve is a string.
 //
-// The concept model (Begrepp), the code systems (Kodverk) and the examples are in gloo4-other.fsh.
+// The concept model (Begrepp), the code systems (Kodverk) and the examples (object diagrams) of the
+// XMI are not included in this guide: nothing in the guide uses them. See the source.
 // Other changes made for this guide, and nothing else: the Logical is prefixed "Gloo4" and the Id
 // "gloo4-"; a definition that is only "-" is replaced by "(No definition in the source model.)".
 // Do not edit the model by hand: convert again and nest it by the rules above.
