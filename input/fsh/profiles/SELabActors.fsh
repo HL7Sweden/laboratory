@@ -46,7 +46,7 @@ Title: "GLOO 4 information model"
 Source: SELabPatient
 Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laboratoriesvar-Dokument"
 * -> "Patient, Person"
-* identifier -> "Patient.id (personnummer, samordningsnummer, nationellt reservnummer)"
+* identifier -> "Patient.id, Person.id (personnummer, samordningsnummer, nationellt reservnummer)"
 * name -> "Person.namn"
 * gender -> "Person.kön"
 * birthDate -> "Person.födelsetidpunkt"
