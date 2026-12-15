@@ -47,8 +47,8 @@ Target: "http://hl7.se/fhir/r4/ig/laboratory/StructureDefinition/gloo4-Laborator
 * referenceRange.high -> "Referens.intervall"
 * referenceRange.appliesTo -> "Referens.population"
 * referenceRange.text -> "Referens.text, Referens.kommentar"
-* extension[triggeredBy] -> "Laboratorieanalys.föranleder fördjupad (proposal)"
-* hasMember -> "Analysgrupp.består av (if the group is an Observation), or Laboratorieanalys.föranleder fördjupad"
+* extension[triggeredBy] -> "Laboratorieanalysresultat.föranleder fördjupad (proposal)"
+* hasMember -> "Analysgrupp.består av (if the group is an Observation), or Laboratorieanalysresultat.föranleder fördjupad"
 
 Mapping: GLOO4-SELabSpecimen
 Id: gloo4
