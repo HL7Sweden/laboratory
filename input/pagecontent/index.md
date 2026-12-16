@@ -6,17 +6,9 @@ This FHIR implementation guide, published by HL7 Sweden, describes how a laborat
 
 ### Where the guide comes from
 
-The guide has three sources:
+The guide harmonises with the European format: its profiles are **derived** from [HL7 Europe Laboratory Report](https://hl7.eu/fhir/laboratory/) 2.1.0, so that an instance that conforms to this guide also conforms to the European guide, and so to the format that the European Health Data Space (EHDS) builds on. The profiles for patient, practitioner and organization come from the [Swedish base profiles](https://hl7.se/fhir/ig/base/), and the clinical requirements from the information model of the service contract GetLaboratoryOrderOutcome (GLOO) 4.
 
-| Source | What it gives the guide |
-|---|---|
-| [HL7 Europe Laboratory Report](https://hl7.eu/fhir/laboratory/) 2.1.0 | The FHIR profiles that the Swedish profiles are **derived** from. An instance that conforms to this guide also conforms to the European guide, and so to the format that the European Health Data Space (EHDS) builds on. |
-| [Swedish base profiles](https://hl7.se/fhir/ig/base/) (hl7se.fhir.base) 1.1.0 | The profiles for patient, practitioner, practitioner role and organization, with Swedish identifiers (personnummer, samordningsnummer, HSA-id). |
-| The information model of the service contract GetLaboratoryOrderOutcome (GLOO) 4 | The **clinical requirements**: what a Swedish laboratory report has to be able to express, and the clinical scenarios that it has to be able to express. |
-
-The European guide derives its structure from the EHDS logical models developed by the Xt-EHR Joint Action (the basis for the European electronic health record exchange format, EEHRxF). In the same way, this guide derives its requirements from the GLOO 4 information model, which is included as [logical models](information-model.html), with a [mapping](mapping.html) to the profiles.
-
-The service contract GLOO is a source of information and requirements. This guide does not describe the service contract, and it does not replace it.
+The dependencies, and the design principles that follow from them, are described on the page [Dependencies and design principles](dependencies.html).
 
 ### Use cases and clinical scenarios
 

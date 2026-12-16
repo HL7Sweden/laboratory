@@ -52,6 +52,8 @@ parameters:
 pages:
   index.md:
     title: Home
+  dependencies.md:
+    title: Dependencies and design principles
   use-cases.md:
     title: Use cases
   clinical-scenarios.md:
@@ -67,6 +69,7 @@ pages:
 
 menu:
   Home: index.html
+  Dependencies: dependencies.html
   Use cases and scenarios:
     Use cases: use-cases.html
     Clinical scenarios: clinical-scenarios.html
