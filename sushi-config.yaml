@@ -60,6 +60,8 @@ pages:
     title: Clinical scenarios
   information-model.md:
     title: GLOO information model
+  service-contract.md:
+    title: GLOO service contract
   requirements.md:
     title: Requirements
   mapping.md:
@@ -75,6 +77,7 @@ menu:
     Clinical scenarios: clinical-scenarios.html
   GLOO:
     Information model: information-model.html
+    Service contract: service-contract.html
     Requirements: requirements.html
     Mapping from GLOO: mapping.html
   Terminology: translations.html
