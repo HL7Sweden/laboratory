@@ -1,4 +1,4 @@
-This page describes what the guide builds on, and the design principles that follow from it. The guide has two technical dependencies, the European laboratory report guide and the Swedish base profiles, and one source of requirements, the GLOO 4 information model.
+This page describes what the guide builds on, and the design principles that follow from it. The guide has two technical dependencies, the European laboratory report guide and the Swedish base profiles, and one source of requirements, the service contract GetLaboratoryOrderOutcome (GLOO) 4: its information model and its message model.
 
 The approach of the guide is to **harmonise with the European format**. A system that implements this guide is to conform to HL7 Europe Laboratory Report at the same time, without extra work. The Swedish profiles add what Swedish healthcare needs, within the frame that the European guide sets.
 
@@ -8,7 +8,7 @@ The approach of the guide is to **harmonise with the European format**. A system
 |---|---|---|
 | [HL7 Europe Laboratory Report](https://hl7.eu/fhir/laboratory/) | `hl7.fhir.eu.laboratory` 2.1.0 | The structure of the report and the profiles that the Swedish profiles are derived from: Bundle, Composition, DiagnosticReport, Observation, Specimen and ServiceRequest. |
 | [Swedish base profiles](https://hl7.se/fhir/ig/base/) | `hl7se.fhir.base` 1.1.0 | The profiles for patient, practitioner, practitioner role and organization, with Swedish identifiers (personnummer, samordningsnummer, HSA-id). |
-| The information model of the service contract GetLaboratoryOrderOutcome (GLOO) 4 | Included in this guide as a [logical model](information-model.html) | The clinical [requirements](requirements.html) and [clinical scenarios](clinical-scenarios.html): what a Swedish laboratory report has to be able to express. |
+| The service contract GetLaboratoryOrderOutcome (GLOO) 4 | Included in this guide as logical models of the [information model](information-model.html) and of the [service contract](service-contract.html) (GLOO 4.2) | The clinical [requirements](requirements.html) and [clinical scenarios](clinical-scenarios.html): what a Swedish laboratory report has to be able to express, and how it is exchanged today. |
 
 The European guide in turn depends on HL7 Europe Base (`hl7.fhir.eu.base` 2.0.1), the HL7 Europe extensions (`hl7.fhir.eu.extensions.r4` 1.3.1) and the International Patient Summary (`hl7.fhir.uv.ips` 2.0.1). This guide pins the same versions, so that the European profiles are evaluated with the packages they were published with.
 
@@ -32,7 +32,7 @@ If the Swedish base profiles and the European profiles cannot both be met, the c
 
 ### GLOO 4
 
-The GLOO 4 information model is a source of requirements, not a technical dependency. This guide does not describe the service contract, and it does not replace it.
+GLOO 4 is a source of requirements, not a technical dependency. The guide includes it as two logical models: the [information model](information-model.html), which says what a laboratory report holds, and the [service contract](service-contract.html) (the XML schema and field rules of GLOO 4.2), which shows in detail how it is exchanged today. The guide does not replace the service contract.
 
 - The requirements are worked through with the [mapping](mapping.html) to the profiles. The mapping is a draft that brings out the questions that the working group has to agree on.
 - An element is constrained in the profiles only when the group agrees. What the group does not agree on is left out of version 1.
