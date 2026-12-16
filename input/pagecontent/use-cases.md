@@ -1,6 +1,6 @@
 This page describes the **use cases** of the guide: the contexts in which laboratory reports are exchanged and used in Sweden. The use cases say *who* exchanges the report and *why*. *What* the report has to be able to express is described as [clinical scenarios](clinical-scenarios.html).
 
-> **Not decided.** Which use cases version 1 of the guide covers is not decided. The use cases below are candidates, taken from the GLOO 4 information model, from the requirements REQ017–REQ019 and from the work with the European Health Data Space (EHDS). See the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues).
+> **Not decided.** Which use cases version 1 of the guide covers is not decided. The use cases below are candidates, taken from the GLOO 4 information model and from the requirements REQ017–REQ019. See the [issues on GitHub](https://github.com/HL7Sweden/laboratory/issues).
 
 ### The use cases in the GLOO 4 information model
 
@@ -15,6 +15,8 @@ The application guidance for GLOO (*Tillämpningsanvisning för laboratoriemedic
 
 ### Candidate use cases
 
+The use cases keep their numbers, so that the references in the issues stay valid. UC-3, the exchange across borders in the European Health Data Space (EHDS), is no longer a use case of its own: that a report conforms to the European format is a design principle of the guide, which applies to all use cases. See [Dependencies and design principles](dependencies.html).
+
 #### UC-1: A healthcare professional reads laboratory results from another care provider
 
 A healthcare professional reads the laboratory results of a patient that were produced for another care provider, for example in a cross-organisational service such as NPÖ, in accordance with the rules for sammanhållen journalföring.
@@ -28,13 +30,6 @@ A patient reads their own laboratory results, for example in 1177 journal or ano
 
 - **Actors:** the producing system, a service for residents.
 - **GLOO 4:** *Läsa egna analysresultat*; REQ017. The presentation requirements REQ020–REQ022 apply.
-
-#### UC-3: Laboratory results across borders (EHDS)
-
-Laboratory results of a Swedish patient are made available in another member state of the EU, and the patient's own access to them, as a priority category of the European Health Data Space. This is the use case that the HL7 Europe Laboratory Report guide is made for.
-
-- **Actors:** the national contact point for eHealth, the producing system.
-- **Source:** HL7 Europe Laboratory Report; the EHDS regulation.
 
 #### UC-4: The laboratory sends the report to the ordering unit
 
